@@ -2,14 +2,6 @@ import pandas as pd
 import numpy as np
 
 def create_match_features(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Convert ATP winner/loser records into neutral
-    Player A / Player B training examples.
-
-    Target:
-        1 = Player A wins
-        0 = Player B wins
-    """
     # Player Rank
     features_df = df.copy()
     winner_is_a = features_df["winner_id"] < features_df["loser_id"]
